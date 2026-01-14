@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:shared/ui/app_scroll_behavior.dart';
 
+import './content/song.dart';
 import './content/home.dart';
-import './content/account.dart';
-import './content/grid.dart';
+import './content/numerology.dart';
+import './content/product_info.dart';
 import './fluid_nav_bar.dart';
 
 class FluidNavBarDemo extends StatefulWidget {
@@ -33,15 +34,19 @@ class _FluidNavBarDemoState extends State {
 
   void _handleNavigationChange(int index) {
     setState(() {
+      // Tab order: Song (0) → Home (1) → Numerology (2) → Product Info (3)
       switch (index) {
         case 0:
-          _child = HomeContent();
+          _child = SongContent();
           break;
         case 1:
-          _child = AccountContent();
+          _child = HomeContent();
           break;
         case 2:
-          _child = GridContent();
+          _child = NumerologyContent();
+          break;
+        case 3:
+          _child = ProductInfoContent();
           break;
       }
       _child = AnimatedSwitcher(

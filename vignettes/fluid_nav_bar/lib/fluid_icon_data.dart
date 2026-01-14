@@ -32,5 +32,41 @@ class FluidFillIcons {
     ui.Path()..addRRect(RRect.fromLTRBXY(-10, -2, 10, 10, 2, 2)),
     ui.Path()..moveTo(-14, -2)..lineTo(14, -2)..lineTo(0, -16)..close(),
   ]);
+
+  // SoulChord tabs: Song, Home, Numerology, Product Info
+  // Placeholder icons - will be replaced with actual designs
+
+  /// Song tab - musical note shape
+  static final song = FluidFillIconData([
+    // Note head (oval)
+    ui.Path()..addOval(Rect.fromLTRB(-8, 2, 0, 10)),
+    // Note stem and flag
+    ui.Path()
+      ..moveTo(0, 6)
+      ..lineTo(0, -12)
+      ..quadraticBezierTo(8, -10, 6, -4),
+  ]);
+
+  /// Numerology tab - infinity/mystical symbol
+  static final numerology = FluidFillIconData([
+    // Left loop of infinity
+    ui.Path()..arcTo(Rect.fromLTRB(-14, -6, -2, 6), 0.5, 2.0 * math.pi, false),
+    // Right loop of infinity
+    ui.Path()..arcTo(Rect.fromLTRB(2, -6, 14, 6), 2.6, 2.0 * math.pi, false),
+  ]);
+
+  /// Product Info tab - box/package shape
+  static final productInfo = FluidFillIconData([
+    // Box body
+    ui.Path()..addRRect(RRect.fromLTRBXY(-10, -4, 10, 10, 2, 2)),
+    // Box lid/flaps
+    ui.Path()
+      ..moveTo(-10, -4)
+      ..lineTo(-6, -10)
+      ..lineTo(6, -10)
+      ..lineTo(10, -4),
+    // Center line on lid
+    ui.Path()..moveTo(0, -10)..lineTo(0, -4),
+  ]);
 }
 

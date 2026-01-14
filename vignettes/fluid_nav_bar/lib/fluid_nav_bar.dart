@@ -18,7 +18,8 @@ class FluidNavBar extends StatefulWidget {
 }
 
 class _FluidNavBarState extends State<FluidNavBar> with TickerProviderStateMixin {
-  int _selectedIndex = 0;
+  // Default to Home tab (index 1 in order: Song, Home, Numerology, Product)
+  int _selectedIndex = 1;
 
   late AnimationController _xController;
   late AnimationController _yController;
@@ -99,13 +100,15 @@ class _FluidNavBarState extends State<FluidNavBar> with TickerProviderStateMixin
   }
 
   List<FluidNavBarButton> _buildButtons() {
+    // Tab order: Song → Home → Numerology → Product Info
     List<FluidFillIconData> icons = [
+      FluidFillIcons.song,
       FluidFillIcons.home,
-      FluidFillIcons.user,
-      FluidFillIcons.window,
+      FluidFillIcons.numerology,
+      FluidFillIcons.productInfo,
     ];
     var buttons = <FluidNavBarButton>[];
-    for (var i = 0; i < 3; ++i) {
+    for (var i = 0; i < 4; ++i) {
       buttons.add(FluidNavBarButton(icons[i], _selectedIndex == i, () => _handlePressed(i)));
     }
     return buttons;
@@ -122,7 +125,7 @@ class _FluidNavBarState extends State<FluidNavBar> with TickerProviderStateMixin
   double _indexToPosition(int index) {
     // Calculate button positions based off of their
     // index (works with `MainAxisAlignment.spaceAround`)
-    const buttonCount = 3.0;
+    const buttonCount = 4.0;
     final appWidth = MediaQuery.of(context).size.width;
     final buttonsWidth = _getButtonContainerWidth();
     final startX = (appWidth - buttonsWidth) / 2;
@@ -136,16 +139,17 @@ class _FluidNavBarState extends State<FluidNavBar> with TickerProviderStateMixin
       _selectedIndex = index;
     });
 
+    // Faster animations: roughly 0.5x original durations
     _yController.value = 1.0;
     _xController.animateTo(_indexToPosition(index) / MediaQuery.of(context).size.width,
-        duration: Duration(milliseconds: 620));
+        duration: Duration(milliseconds: 350));  // was 620
     Future.delayed(
-      Duration(milliseconds: 500),
+      Duration(milliseconds: 250),  // was 500
       () {
-        _yController.animateTo(1.0, duration: Duration(milliseconds: 1200));
+        _yController.animateTo(1.0, duration: Duration(milliseconds: 600));  // was 1200
       },
     );
-    _yController.animateTo(0.0, duration: Duration(milliseconds: 300));
+    _yController.animateTo(0.0, duration: Duration(milliseconds: 150));  // was 300
 
     widget.onChange?.call(index);
   }
